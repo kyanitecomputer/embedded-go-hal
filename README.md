@@ -31,7 +31,7 @@ go get src.kyanite.computer/hal
 | `display` | Framebuffer, display mode, flush, rectangular flush, scanout control |
 | `dma` | DMA buffers, cache maintenance, and DMA allocator |
 | `flash` | Raw NOR/NAND geometry and NOR access via `io.ReaderAt` / `io.WriterAt` |
-| `i2c` | Addressed I2C transaction interface |
+| `i2c` | Addressed I2C transactions, single writes, and target-mode reception of write transfers |
 | `interrupt` | IRQ identifiers, handler registration, control, and waiting |
 | `mdio` | Ethernet PHY management bus |
 | `netdev` | L2 Ethernet frame device |
