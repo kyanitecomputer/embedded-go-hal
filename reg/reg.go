@@ -26,56 +26,56 @@ func Write(addr uint32, val uint32) {
 //
 //go:nosplit
 func Read8(addr uintptr) uint8 {
-	return *(*uint8)(unsafe.Pointer(addr)) //nolint:unsafeptr
+	return *(*uint8)(unsafe.Add(unsafe.Pointer(nil), addr))
 }
 
 // Write8 writes an 8-bit register at addr.
 //
 //go:nosplit
 func Write8(addr uintptr, val uint8) {
-	*(*uint8)(unsafe.Pointer(addr)) = val //nolint:unsafeptr
+	*(*uint8)(unsafe.Add(unsafe.Pointer(nil), addr)) = val
 }
 
 // Read16 reads a 16-bit register at addr.
 //
 //go:nosplit
 func Read16(addr uintptr) uint16 {
-	return *(*uint16)(unsafe.Pointer(addr)) //nolint:unsafeptr
+	return *(*uint16)(unsafe.Add(unsafe.Pointer(nil), addr))
 }
 
 // Write16 writes a 16-bit register at addr.
 //
 //go:nosplit
 func Write16(addr uintptr, val uint16) {
-	*(*uint16)(unsafe.Pointer(addr)) = val //nolint:unsafeptr
+	*(*uint16)(unsafe.Add(unsafe.Pointer(nil), addr)) = val
 }
 
 // Read32 reads a 32-bit register at addr.
 //
 //go:nosplit
 func Read32(addr uintptr) uint32 {
-	return *(*uint32)(unsafe.Pointer(addr)) //nolint:unsafeptr
+	return *(*uint32)(unsafe.Add(unsafe.Pointer(nil), addr))
 }
 
 // Write32 writes a 32-bit register at addr.
 //
 //go:nosplit
 func Write32(addr uintptr, val uint32) {
-	*(*uint32)(unsafe.Pointer(addr)) = val //nolint:unsafeptr
+	*(*uint32)(unsafe.Add(unsafe.Pointer(nil), addr)) = val
 }
 
 // Read64 reads a 64-bit register at addr.
 //
 //go:nosplit
 func Read64(addr uintptr) uint64 {
-	return *(*uint64)(unsafe.Pointer(addr)) //nolint:unsafeptr
+	return *(*uint64)(unsafe.Add(unsafe.Pointer(nil), addr))
 }
 
 // Write64 writes a 64-bit register at addr.
 //
 //go:nosplit
 func Write64(addr uintptr, val uint64) {
-	*(*uint64)(unsafe.Pointer(addr)) = val //nolint:unsafeptr
+	*(*uint64)(unsafe.Add(unsafe.Pointer(nil), addr)) = val
 }
 
 // SetBits32 sets mask bits in a 32-bit register at addr.
