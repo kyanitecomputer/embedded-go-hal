@@ -1,22 +1,26 @@
 # embedded-go-hal
 
-Small, dependency-free Go interfaces for embedded and bare-metal hardware
-drivers. Part of the [Kyanite](https://github.com/kyanitecomputer) stack.
+Go interfaces for the hardware on a board: a pin, an I2C bus, a flash chip. A driver written
+against them works on every chip that implements them. It is the idea of Rust's
+[embedded-hal](https://github.com/rust-embedded/embedded-hal), for Go. There are no
+dependencies, and it works on bare metal as well as on a host.
 
-> **Status:** experimental — expect breaking changes.
+> **Experimental.** Expect breaking changes.
 
-## Overview
-
-`src.kyanite.computer/embedded-go-hal` defines the hardware-abstraction interfaces that
-Kyanite drivers implement and firmware consumes. The packages use only the Go
-standard library — no external dependencies — so they can be shared across
-TamaGo bare-metal targets and host tooling alike.
-
-## Import
+```go
+// ReadTemp works with any I2C controller, or with a fake one in a test.
+func ReadTemp(bus i2c.Bus, addr uint16) (int8, error) {
+	var buf [1]byte
+	err := bus.Transaction(addr, []i2c.Operation{{Write: []byte{0x00}}, {Read: buf[:]}})
+	return int8(buf[0]), err
+}
+```
 
 ```sh
 go get src.kyanite.computer/embedded-go-hal
 ```
+
+[aspeed-go](https://github.com/kyanitecomputer/aspeed-go) implements them for ASPEED chips.
 
 ## Packages
 
@@ -45,23 +49,16 @@ go get src.kyanite.computer/embedded-go-hal
 | `usb` | USB device/host controller, endpoint, and setup packet |
 | `watchdog` | Watchdog start/feed/stop |
 
-## Roadmap
-
-Interface packages under consideration: PCIe, SD/MMC/eMMC, I3C, 1-Wire, RTC, fan
-controllers/tachometers, mailbox/IPI, crypto accelerators, TRNG health-test,
-pinctrl/pinmux, power domains/regulators, DMA engine channels, IOMMU/MPU, and
-common sensor conventions.
+Interfaces we are thinking about: PCIe, SD/eMMC, I3C, 1-Wire, RTC, fans, mailboxes, crypto
+accelerators, pin multiplexing, power domains, DMA engines, IOMMU and sensors.
 
 ## Contributing
 
-See the org-wide [CONTRIBUTING guide](https://github.com/kyanitecomputer/.github/blob/main/CONTRIBUTING.md).
-Contributions are dual-licensed.
-
-## Security
-
-See the org-wide [SECURITY policy](https://github.com/kyanitecomputer/.github/blob/main/SECURITY.md).
+The [contributing guide](https://github.com/kyanitecomputer/.github/blob/main/CONTRIBUTING.md) applies to all Kyanite repositories.
+Working with an LLM? [AGENTS.md](AGENTS.md) is written for it, and
+[Using LLMs](https://github.com/kyanitecomputer/.github/blob/main/CONTRIBUTING.md#using-llms) has the
+rules. Please report vulnerabilities [in private](https://github.com/kyanitecomputer/.github/blob/main/SECURITY.md).
 
 ## License
 
-Dual-licensed under either of Apache-2.0 ([LICENSE-APACHE](LICENSE-APACHE)) or
-MIT ([LICENSE-MIT](LICENSE-MIT)) at your option.
+[Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at your option.
